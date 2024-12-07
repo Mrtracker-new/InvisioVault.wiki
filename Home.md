@@ -60,10 +60,10 @@ The app will extract and decompress the file, offering it for download in its or
 ## Deployment
 This project can be deployed on platforms like:
 
-[Render](https://render.com/)
-[Heroku](https://www.heroku.com/)
-[Replit](https://replit.com/)
-[PythonAnywhere](https://www.pythonanywhere.com/)
+- [Render](https://render.com/)
+- [Heroku](https://www.heroku.com/)
+- [Replit](https://replit.com/)
+- [PythonAnywhere](https://www.pythonanywhere.com/)
 Refer to the respective platform's documentation for detailed steps.
 
 ## Technologies Used
