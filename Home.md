@@ -23,11 +23,12 @@ Follow the steps below to run the project locally.
 - pip (Python package manager)
 
 ### Clone the Repository
-```bash
-git clone https://github.com/<your-username>/<your-repo>.git
-cd <your-repo>
-Install Dependencies
-Use the following command to install required Python packages:
+     ````bash
+
+     git clone https://github.com/<your-username>/<your-repo>.git
+    cd <your-repo>
+    Install Dependencies
+    Use the following command to install required Python packages:
 
 bash
 Copy code
