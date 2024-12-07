@@ -23,42 +23,41 @@ Follow the steps below to run the project locally.
 - pip (Python package manager)
 
 ### Clone the Repository
-     ````bash
 
-     git clone https://github.com/<your-username>/<your-repo>.git
-    cd <your-repo>
-    Install Dependencies
-    Use the following command to install required Python packages:
+    git clone https://github.com/Mrtracker-new/InvisioVault.git
+    cd InvisioVault 
 
-bash
-Copy code
-pip install -r requirements.txt
+### Install Dependencies
+Use the following command to install required Python packages:
+
+    pip install -r requirements.txt
 Run the Application
-bash
-Copy code
-python app.py
+
+    python app.py
 The app will run on http://127.0.0.1:5000. Open this URL in your browser to use the application.
 
-Usage
+## Usage
 Hide a File in an Image:
 
-Upload an image (e.g., .png, .jpg) and the file you want to hide.
+- Upload an image (e.g., .png, .jpg) and the file you want to hide.
 The app will embed the file into the image and provide a downloadable output image.
-Extract a File from an Image:
 
+- Extract a File from an Image:
 Upload the image containing the hidden file.
 The app will extract and decompress the file, offering it for download in its original format.
-Folder Structure
-bash
-Copy code
-<project-root>
-├── uploads/          # Temporary folder for storing uploaded files
-├── templates/        # HTML files for the web interface
-├── app.py            # Main Flask application
-├── requirements.txt  # List of dependencies
-├── README.md         # Project description
-└── app.log           # Application log file
-Deployment
+
+## Folder Structure
+
+    <project-root>
+    ├── uploads/          # Temporary folder for storing uploaded files
+    ├── templates/        # HTML files for the web interface
+    ├── app.py            # Main Flask application
+    ├── requirements.txt  # List of dependencies
+    ├── README.md         # Project description
+    └── app.log           # Application log file
+
+
+## Deployment
 This project can be deployed on platforms like:
 
 [Render](https://render.com/)
@@ -67,19 +66,19 @@ This project can be deployed on platforms like:
 [PythonAnywhere](https://www.pythonanywhere.com/)
 Refer to the respective platform's documentation for detailed steps.
 
-Technologies Used
-Backend: Flask (Python)
-Frontend: HTML, CSS
-Compression: zlib library
-Image Processing: PIL (Python Imaging Library)
-Contributing
+## Technologies Used
+- Backend: Flask (Python)
+- Frontend: HTML, CSS
+- Compression: zlib library
+- Image Processing: PIL (Python Imaging Library)
+- Contributing
 Feel free to fork this repository and submit pull requests. Contributions are welcome!
 
-License
+## License
 This project is licensed under the MIT License. See the LICENSE file for details.
 
-Contact
+## Contact
 For queries or support, please contact:
 
-Email: [rolanlobo901@gmail.com]
-GitHub: [Mrtracker-new](https://github.com/Mrtracker-new)
+- Email: [rolanlobo901@gmail.com]
+- GitHub: [Mrtracker-new](https://github.com/Mrtracker-new)
