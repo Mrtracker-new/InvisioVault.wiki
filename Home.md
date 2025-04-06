@@ -1,84 +1,124 @@
-Welcome to the InvisioVault wiki!
+# InvisioVault Technical 
 
-A Flask-based web application that allows users to hide any type of file (PDFs, videos, documents, etc.) inside an image by compressing the file before embedding it. The hidden file can later be extracted and downloaded in its original format. 
+## 📖 Table of Contents
+1. [Introduction](#-introduction)
+2. [Technical Architecture](#-technical-architecture)
+3. [Installation Guide](#-installation-guide)
+4. [Steganography Methodology](#-steganography-methodology)
+5. [Advanced Usage](#-advanced-usage)
+6. [Troubleshooting](#-troubleshooting)
+7. [Contributing](#-contributing)
+8. [Security Considerations](#-security-considerations)
 
-This app supports:
-- Hiding large files into images by compressing the data.
-- Extracting and decompressing hidden files from images.
+## 🌟 Introduction
+InvisioVault is a Flask-based application that implements LSB (Least Significant Bit) steganography with zlib compression. This combination allows for:
+- Secure file embedding in image pixels
+- Compression ratios up to 1:10
+- Support for multiple file types
 
-## Features
-- **File Compression**: Compresses the hidden file for optimal storage.
-- **File Support**: Handles any file type, including `.pdf`, `.mp4`, `.txt`, `.apk`, and more.
-- **User-Friendly Interface**: Simple and intuitive upload/download interface.
-- **Security**: Uses Content Security Policy (CSP) headers for added safety.
+![System Flow](screenshots/main_page.png)
 
----
+## 🏗️ Technical Architecture
+### Core Components
+```
++-------------------+     +-------------------+     +-------------------+
+|    Web Interface  | ⇄  |   Flask Backend    | ⇄  |  Steganography    |
+| (HTML/CSS/JS)     |     | (Python/Flask)    |     | Engine (PIL/zlib) |
++-------------------+     +-------------------+     +-------------------+
+```
 
-## Installation and Setup
+### Key Dependencies
+| Package       | Version | Purpose                          |
+|---------------|---------|----------------------------------|
+| Flask         | 2.0.x   | Web framework                     |
+| Pillow        | 9.0.x   | Image processing                  |
+| zlib          | 1.2.x   | Compression                       |
+| Werkzeug      | 2.0.x   | WSGI utilities                    |
 
-Follow the steps below to run the project locally.
+## 💻 Installation Guide
+### Production Deployment
+```bash
+# For Ubuntu/Debian systems
+sudo apt install python3-pip python3-venv
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
 
-### Prerequisites
-- Python 3.8 or higher
-- pip (Python package manager)
+# Configure Gunicorn
+pip install gunicorn
+gunicorn --bind 0.0.0.0:5000 app:app
+```
 
-### Clone the Repository
+## 🔍 Steganography Methodology
+### Embedding Process
+1. **File Preparation**:
+   - Validate MIME type
+   - Compress using zlib (level 6)
+   - Convert to base64
 
-    git clone https://github.com/Mrtracker-new/InvisioVault.git
-    cd InvisioVault 
+2. **Image Processing**:
+   - Convert to RGBa mode
+   - Calculate LSB capacity
+   - Distribute data across color channels
 
-### Install Dependencies
-Use the following command to install required Python packages:
+3. **Data Encoding**:
+   - Header (magic bytes + metadata)
+   - Compressed payload
+   - CRC32 checksum
 
-    pip install -r requirements.txt
-Run the Application
+## ⚙️ Advanced Usage
+### CLI Interface
+```bash
+python cli.py embed -i image.png -f secret.zip -o output.png
+python cli.py extract -i output.png -o secret.zip
+```
 
-    python app.py
-The app will run on http://127.0.0.1:5000. Open this URL in your browser to use the application.
+### Environmental Variables
+| Variable          | Default     | Description                      |
+|-------------------|-------------|----------------------------------|
+| `MAX_FILE_SIZE`   | 10MB        | Maximum upload size              |
+| `TEMP_DIR`        | ./uploads   | Temporary storage                |
+| `LOG_LEVEL`       | INFO        | Application logging level        |
 
-## Usage
-Hide a File in an Image:
+## 🚨 Troubleshooting
+### Common Issues
+| Symptom                      | Solution                          |
+|------------------------------|-----------------------------------|
+| Corrupted output files       | Verify image format support       |
+| Capacity warnings            | Use larger images or compression |
+| Extraction failures          | Check CRC32 checksum matches      |
 
-- Upload an image (e.g., .png, .jpg) and the file you want to hide.
-The app will embed the file into the image and provide a downloadable output image.
+## 👥 Contributing
+### Development Setup
+```bash
+# Install pre-commit hooks
+pre-commit install
 
-- Extract a File from an Image:
-Upload the image containing the hidden file.
-The app will extract and decompress the file, offering it for download in its original format.
+# Run tests
+python -m pytest tests/
 
-## Folder Structure
+# Build documentation
+mkdocs build
+```
 
-    <project-root>
-    ├── uploads/          # Temporary folder for storing uploaded files
-    ├── templates/        # HTML files for the web interface
-    ├── app.py            # Main Flask application
-    ├── requirements.txt  # List of dependencies
-    ├── README.md         # Project description
-    └── app.log           # Application log file
+### Code Standards
+- PEP8 compliance
+- Type hinting for core functions
+- 85%+ test coverage
 
+## 🔒 Security Considerations
+### Best Practices
+1. Always verify image sources
+2. Use HTTPS in production
+3. Regularly clear ./uploads
+4. Limit file sizes through config
 
-## Deployment
-This project can be deployed on platforms like:
+### Cryptographic Extensions
+```python
+# Optional AES encryption (requires pycryptodome)
+from Crypto.Cipher import AES
 
-- [Render](https://render.com/)
-- [Heroku](https://www.heroku.com/)
-- [Replit](https://replit.com/)
-- [PythonAnywhere](https://www.pythonanywhere.com/)
-Refer to the respective platform's documentation for detailed steps.
-
-## Technologies Used
-- Backend: Flask (Python)
-- Frontend: HTML, CSS
-- Compression: zlib library
-- Image Processing: PIL (Python Imaging Library)
-- Contributing
-Feel free to fork this repository and submit pull requests. Contributions are welcome!
-
-## License
-This project is licensed under the MIT License. See the LICENSE file for details.
-
-## Contact
-For queries or support, please contact:
-
-- Email: [rolanlobo901@gmail.com]
-- GitHub: [Mrtracker-new](https://github.com/Mrtracker-new)
+# Example usage:
+cipher = AES.new(key, AES.MODE_GCM)
+ciphertext, tag = cipher.encrypt_and_digest(data)
+```
