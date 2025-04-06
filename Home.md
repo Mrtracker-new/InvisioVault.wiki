@@ -16,8 +16,6 @@ InvisioVault is a Flask-based application that implements LSB (Least Significant
 - Compression ratios up to 1:10
 - Support for multiple file types
 
-![System Flow](screenshots/main_page.png)
-
 ## 🏗️ Technical Architecture
 ### Core Components
 ```
